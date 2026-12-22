@@ -1,0 +1,41 @@
+name: Light the castle
+
+# Redraws the castle once a day with the current number of contributions and
+# puts the two pictures on the "output" branch, where the README finds them.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    branches: [main]
+    paths: ["castle/**", ".github/workflows/castle.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: castle
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Draw
+        run: python3 castle/castle.py out
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Publish
+        working-directory: out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --initial-branch=output
+          git add castle.svg castle-phone.svg
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet --message "Castle for $(date -u +%F)"
+          git push --quiet --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
