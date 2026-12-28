@@ -4,6 +4,8 @@
 
 I'm a third-year software engineering student at Braude College of Engineering in Israel. I like finding the slow, manual part of a job and building the tool that takes it away.
 
+I also practise algorithms: [my LeetCode solutions](https://github.com/MaorDalal/LeetCode), in Python and grouped by pattern.
+
 <a href="https://github.com/MaorDalal?tab=repositories"><picture><source media="(max-width: 767px)" srcset="pictures/windows-phone.svg"><img src="pictures/windows.svg" width="100%" alt="Stained glass windows showing what I work with: Python, C#, Java, C, SQL, HTML, CSS, Git, Blender and 3ds Max."></picture></a>
 
 ## Projects
