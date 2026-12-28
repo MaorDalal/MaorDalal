@@ -2,6 +2,8 @@
 
 <p align="center"><sub>Every lit window is one contribution from my past year.</sub></p>
 
+<p align="center"><a href="https://leetcode.com/u/MaorDalal/"><img src="pictures/leetcode.svg" height="28" alt="My LeetCode profile"></a></p>
+
 I'm a third-year software engineering student at Braude College of Engineering in Israel. I like finding the slow, manual part of a job and building the tool that takes it away.
 
 I also practise algorithms: [my LeetCode solutions](https://github.com/MaorDalal/LeetCode), in Python and grouped by pattern.
